@@ -1,4 +1,3 @@
-
 package src.gsb.modele.dao;
 
 import src.gsb.modele.Localite;
