@@ -5,8 +5,8 @@ public class Medicaments {
 	protected String nomcommerciale;
 	protected String composition;
 	protected String effets;
-	protected Float prixechantillon;
 	protected String contreindication;
+	protected Float prixechantillon;
 	protected String codefamille;
 	protected String libfamille;
 	/**
@@ -18,13 +18,13 @@ public class Medicaments {
 	 * @param codefamille
 	 * @param libfamille
 	 */
-	public Medicaments(String depotlegal, String nomcommerciale, String composition, String effets, Float prixechantillon, String contreindication, String codefamille, String libfamille) {
+	public Medicaments(String depotlegal, String nomcommerciale, String composition, String effets, String contreindication, Float prixechantillon, String codefamille, String libfamille) {
 		this.depotlegal = depotlegal;
 		this.nomcommerciale = nomcommerciale;
 		this.composition = composition;
 		this.effets = effets;
+		this.contreindication=contreindication;
 		this.prixechantillon = prixechantillon;
-		this.contreindication = contreindication;
 		this.codefamille = codefamille;
 		this.libfamille = libfamille;
 	}
@@ -79,6 +79,19 @@ public class Medicaments {
 	}
 	
 	/**
+	 * @return Renvoie telephone.
+	 */
+	public String getContreindication() {
+		return contreindication;
+	}
+	/**
+	 * @param telephone telephone à définir.
+	 */
+	public void setContreindication(String contreindication) {
+		this.contreindication = contreindication;
+	}
+	
+	/**
 	 * @return Renvoie prixechantillon.
 	 */
 	public Float getPrixechantillon() {
@@ -92,18 +105,6 @@ public class Medicaments {
 	    this.prixechantillon = prixechantillon;
 	}
 	
-	/**
-	 * @return Renvoie telephone.
-	 */
-	public String getContreindication() {
-		return contreindication;
-	}
-	/**
-	 * @param telephone telephone à définir.
-	 */
-	public void setContreindication(String contreindication) {
-		this.contreindication = contreindication;
-	}
 	/**
 	 * @return Renvoie potentiel.
 	 */

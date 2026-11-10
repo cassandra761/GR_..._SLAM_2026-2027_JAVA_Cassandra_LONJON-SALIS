@@ -6,6 +6,8 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.HashMap;
 
+import java.lang.String;
+
 import src.gsb.modele.Medicaments;
 
 public class MedicamentsDao {
@@ -21,7 +23,7 @@ public class MedicamentsDao {
         ResultSet reqSelection = ConnexionMySql.execReqSelection("select * from MEDICAMENT where MED_DEPOTLEGAL = '" + depotlegal + "'");
         try {
             if (reqSelection != null && reqSelection.next()) {
-                unMedicaments = new Medicaments(reqSelection.getString(1),reqSelection.getString(2),reqSelection.getString(3),reqSelection.getString(4),reqSelection.getFloat(5),reqSelection.getString(6),reqSelection.getString(7),reqSelection.getString(8));
+                unMedicaments = new Medicaments(reqSelection.getString(1),reqSelection.getString(2),reqSelection.getString(3),reqSelection.getString(4),reqSelection.getString(5),reqSelection.getFloat(6),reqSelection.getString(7),reqSelection.getString(8));
             }
         }
         
@@ -50,7 +52,7 @@ public class MedicamentsDao {
         try {
             if (reqSelection != null) {
                 while (reqSelection.next()) {
-                    Medicaments unMedicaments = new Medicaments(reqSelection.getString(1),reqSelection.getString(2),reqSelection.getString(3),reqSelection.getString(4),reqSelection.getFloat(5),reqSelection.getString(6),reqSelection.getString(7),reqSelection.getString(8));
+                    Medicaments unMedicaments = new Medicaments(reqSelection.getString(1),reqSelection.getString(2),reqSelection.getString(3),reqSelection.getString(4),reqSelection.getString(5),reqSelection.getFloat(6),reqSelection.getString(7),reqSelection.getString(8));
                     collectionDesMedicaments.add(unMedicaments);
                 }
             }
@@ -81,7 +83,7 @@ public class MedicamentsDao {
             if (reqSelection != null) {
                 while (reqSelection.next()) {
                     String depotlegal = reqSelection.getString(1);
-                    Medicaments unMedicaments = new Medicaments(depotlegal,reqSelection.getString(2),reqSelection.getString(3),reqSelection.getString(4),reqSelection.getFloat(5),reqSelection.getString(6),reqSelection.getString(7),reqSelection.getString(8));
+                    Medicaments unMedicaments = new Medicaments(depotlegal,reqSelection.getString(2),reqSelection.getString(3),reqSelection.getString(4),reqSelection.getString(5),reqSelection.getFloat(6),reqSelection.getString(7),reqSelection.getString(8));
                     dictionnaireDesMedicaments.put(depotlegal, unMedicaments);
                 }
             }
