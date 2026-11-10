@@ -102,4 +102,27 @@ public class MedicamentsDao {
         return dictionnaireDesMedicaments;
     }
 
+    /**
+     * Ajoute un médicament dans la base de données.
+     *
+     * @param unMedicaments le médicament à ajouter
+     */
+    public static void ajouterMedicaments(Medicaments unMedicaments) {
+
+        String requete = "INSERT INTO MEDICAMENT VALUES ('"
+            + unMedicaments.getDepotlegal() + "', '"
+            + unMedicaments.getNomcommerciale() + "', '"
+            + unMedicaments.getComposition() + "', '"
+            + unMedicaments.getEffets() + "', '"
+            + unMedicaments.getContreindication() + "', "
+            + unMedicaments.getPrixechantillon() + ", '"
+            + unMedicaments.getCodefamille() + "', '"
+            + unMedicaments.getLibfamille() + "')";
+
+        ConnexionMySql.execReqMaj(requete);
+
+        ConnexionMySql.fermerConnexionBd();
+    }
+
+
 }
