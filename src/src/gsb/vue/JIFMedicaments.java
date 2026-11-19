@@ -7,6 +7,7 @@ import java.awt.BorderLayout;
 import java.awt.Container;
 import java.awt.GridLayout;
 
+import javax.swing.JButton;
 import javax.swing.JInternalFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -38,17 +39,17 @@ public class JIFMedicaments extends JInternalFrame {
     protected JTextField JTcodefam;
     protected JTextField JTlib;
 
+    protected JButton fermer;
+
     public JIFMedicaments() {
 
         super("Gestion des médicaments", true, true, true, true);
 
-        // Panneau principal de la fenêtre
+        // Panneau principal
         p = new JPanel(new BorderLayout());
 
-        // Panneau supportant les boutons
+        // Panneaux
         pBoutons = new JPanel();
-
-        // Panneau contenant les labels et les champs de texte
         pTexte = new JPanel(new GridLayout(8, 2, 5, 5));
 
         // Création des labels
@@ -71,7 +72,7 @@ public class JIFMedicaments extends JInternalFrame {
         JTcodefam = new JTextField(20);
         JTlib = new JTextField(20);
 
-        // Ajout des éléments dans le panneau texte
+        // Ajout des labels et champs
         pTexte.add(JLdepot);
         pTexte.add(JTdepot);
 
@@ -95,6 +96,15 @@ public class JIFMedicaments extends JInternalFrame {
 
         pTexte.add(JLlib);
         pTexte.add(JTlib);
+
+        // Création du bouton Fermer
+        fermer = new JButton("Fermer");
+
+        // Action du bouton : fermer la fenêtre
+        fermer.addActionListener(e -> dispose());
+
+        // Ajout du bouton
+        pBoutons.add(fermer);
 
         // Mise en forme de la fenêtre
         p.add(pTexte, BorderLayout.CENTER);

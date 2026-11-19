@@ -20,38 +20,42 @@ public class JIFMedicamentsAjt extends JIFMedicaments implements ActionListener 
 
     public JIFMedicamentsAjt() {
         super();
+
         // Création du bouton Ajouter
         ajouter = new JButton("Ajouter");
         pBoutons.add(ajouter);
 
-        // Déclaration des événements
+        // Écouteur du bouton
         ajouter.addActionListener(this);
 
         setDefaultCloseOperation(HIDE_ON_CLOSE);
         setTitle("Ajout de médicaments");
 
-        // Les champs sont vides au démarrage
+        // Vider les champs au démarrage
         viderText();
 
-        // Écouteur lors de la fermeture de la fenêtre
+        // Vider les champs lors de la fermeture
         addInternalFrameListener(new InternalFrameAdapter() {
             @Override
             public void internalFrameClosing(InternalFrameEvent e) {
                 viderText();
             }
         });
+
         pack();
     }
 
     @Override
     public void actionPerformed(ActionEvent evt) {
-        Object source = evt.getSource();
-        if (source == ajouter) {
+
+        if (evt.getSource() == ajouter) {
+
             try {
                 // Vérification des champs obligatoires
                 if (JTdepot.getText().trim().isEmpty()
                     || JTnom.getText().trim().isEmpty()
                     || JTprix.getText().trim().isEmpty()) {
+
                     JOptionPane.showMessageDialog(
                         this,
                         "Veuillez remplir les champs obligatoires."
@@ -59,39 +63,58 @@ public class JIFMedicamentsAjt extends JIFMedicaments implements ActionListener 
                     return;
                 }
 
-                // Récupération des informations
-                String depotlegal = JTdepot.getText();
-                String nom = JTnom.getText();
-                String composition = JTcomposition.getText();
-                String effets = JTeffet.getText();
-                String contreindication = JTcontreindication.getText();
-                Float prix = Float.parseFloat(JTprix.getText());
-                String codefamille = JTcodefam.getText();
-                String libfamille = JTlib.getText();
+                // Récupération des données saisies
+                String depotlegal = JTdepot.getText().trim();
+                String nom = JTnom.getText().trim();
+                String composition = JTcomposition.getText().trim();
+                String effets = JTeffet.getText().trim();
+                String contreindication = JTcontreindication.getText().trim();
 
-                // Création du médicament
-                Medicaments leMedicaments = new Medicaments(depotlegal,nom,composition,effets,contreindication,prix,codefamille,libfamille);
-
-                // Ajout dans la base de données
-                MedicamentsDao.ajouterMedicaments(leMedicaments);
-                JOptionPane.showMessageDialog(
-                    this,
-                    "Médicament ajouté avec succès !"
+                Float prix = Float.parseFloat(
+                    JTprix.getText().trim().replace(",", ".")
                 );
 
-                // Vider les champs après l'ajout
-                viderText();
+                String codefamille = JTcodefam.getText().trim();
+                String libfamille = JTlib.getText().trim();
+
+                // Création de l'objet Medicaments
+                Medicaments leMedicaments = new Medicaments(depotlegal,nom,composition,effets,contreindication,prix,codefamille,libfamille);
+
+                // Enregistrement dans la base de données
+                int resultat = MedicamentsDao.ajouterMedicaments(leMedicaments);
+
+                // Vérification de l'enregistrement
+                if (resultat > 0) {
+
+                    JOptionPane.showMessageDialog(
+                        this,
+                        "Médicament enregistré avec succès !"
+                    );
+
+                    // Vider les champs après l'enregistrement
+                    viderText();
+
+                } else {
+
+                    JOptionPane.showMessageDialog(
+                        this,
+                        "L'enregistrement du médicament a échoué."
+                    );
+                }
 
             } catch (NumberFormatException e) {
+
                 JOptionPane.showMessageDialog(
                     this,
                     "Le prix doit être un nombre valide."
                 );
 
             } catch (Exception e) {
+
                 JOptionPane.showMessageDialog(
                     this,
-                    "Erreur lors de l'ajout du médicament."
+                    "Erreur lors de l'enregistrement du médicament : "
+                    + e.getMessage()
                 );
 
                 e.printStackTrace();
