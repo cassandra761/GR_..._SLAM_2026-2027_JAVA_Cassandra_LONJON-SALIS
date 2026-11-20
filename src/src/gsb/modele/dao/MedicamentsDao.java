@@ -110,4 +110,37 @@ public class MedicamentsDao {
     }
 	
 
+/**
+ * Retourne les médicaments appartenant à une famille.
+ *
+ * @param codefamille code de la famille recherchée
+ * @return liste des médicaments de cette famille
+ */
+	public static ArrayList<Medicaments> retournerMedicamentsParFamille(String codefamille) {
+	
+	    ArrayList<Medicaments> listeMedicaments = new ArrayList<Medicaments>();
+	
+	    String requete = "SELECT * FROM MEDICAMENT WHERE FAM_CODE = '" + codefamille + "'";
+	
+	    ResultSet reqSelection = ConnexionMySql.execReqSelection(requete);
+	
+	    try {
+	        if (reqSelection != null) {
+	            while (reqSelection.next()) {
+	
+	                Medicaments unMedicaments = new Medicaments(reqSelection.getString(1),reqSelection.getString(2),reqSelection.getString(3),reqSelection.getString(4),reqSelection.getString(5),reqSelection.getFloat(6),reqSelection.getString(7),reqSelection.getString(8));
+	
+	                listeMedicaments.add(unMedicaments);
+	            }
+	        }
+	    } catch (SQLException e) {
+	        System.out.println("Erreur retournerMedicamentsParFamille()");
+	        e.printStackTrace();
+	    } finally {
+	        ConnexionMySql.fermerConnexionBd();
+	    }
+	
+	    return listeMedicaments;
+}
+
 }
