@@ -30,6 +30,7 @@ public class MenuPrincipal extends JFrame implements ActionListener {
 	protected JMenuBar mbar;
 	protected JMenu mMedecins;
 	protected JMenu mMedicaments;
+	protected JMenu mVisiteurs;
 
 	JMenu mVisites;
 
@@ -68,10 +69,18 @@ public class MenuPrincipal extends JFrame implements ActionListener {
 		JMenuItem mE3 = new JMenuItem("Medicaments famille");
 		mE3.addActionListener(this);
 		mMedicaments.add(mE3);
+		
+		mVisiteurs = new JMenu("Visiteur");
+		JMenuItem mV1 = new JMenuItem("Consultation Visiteur");
+		mV1.addActionListener(this); // installation d'un ecouteur d'action
+		mVisiteurs.add(mV1);
+		JMenuItem mV2 = new JMenuItem("Ajout Visiteur");
+		mV2.addActionListener(this);
+		mVisiteurs.add(mV2);
 
 		mVisites = new JMenu("Visites");
 		JMenuItem mA1 = new JMenuItem("Consultation Visite");
-		mE1.addActionListener(this); // installation d'un ecouteur d'action
+		mA1.addActionListener(this); // installation d'un ecouteur d'action
 		mVisites.add(mA1);
 		JMenuItem mA2 = new JMenuItem("Ajout Visite");
 		mA2.addActionListener(this);
@@ -79,6 +88,7 @@ public class MenuPrincipal extends JFrame implements ActionListener {
 
 		mbar.add(mMedecins);
 		mbar.add(mMedicaments);
+		mbar.add(mVisiteurs);
 		mbar.add(mVisites);
 		setJMenuBar(mbar);
 		this.setVisible(true);
@@ -110,6 +120,12 @@ public class MenuPrincipal extends JFrame implements ActionListener {
 			}
 			else if (ChoixOption.equals("Medicaments famille")) {
 				ouvrirFenetre(new JIFMedicamentsFam());
+			}
+			else if (ChoixOption.equals("Consultation Visiteur")) {
+				ouvrirFenetre(new JIFVisiteurListeDic(this));
+			}
+			else if (ChoixOption.equals("Ajout Visiteur")) {
+				ouvrirFenetre(new JIFVisiteurAjt());
 			}
 
 		}

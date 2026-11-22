@@ -76,7 +76,7 @@ public class VisiteurDao {
      *
      * @return un dictionnaire avec le matricule comme clé
      */
-    public static HashMap<String, Visiteur> retournerDictionnaireDesVisiteurs() {
+    public static HashMap<String, Visiteur> retournerDictionnaireDesVisiteur() {
 
         HashMap<String, Visiteur> dictionnaireDesVisiteurs = new HashMap<String, Visiteur>();
 
@@ -119,4 +119,28 @@ public class VisiteurDao {
 
         return dictionnaireDesVisiteurs;
     }
+    
+
+	public static int ajouterVisiteur(Visiteur unVisiteur) {
+	
+	    String requete = "INSERT INTO VISITEUR VALUES ('"
+	        + unVisiteur.getMatricule() + "', '"
+	        + unVisiteur.getNom() + "', '"
+	        + unVisiteur.getPrenom() + "', '"
+	        + unVisiteur.getLogin() + "', '"
+	        + unVisiteur.getMdp() + "', '"
+	        + unVisiteur.getAdresse() + "', '"
+	        + unVisiteur.getLaLocalite().getCodePostal() + "', '"
+	        + unVisiteur.getTelephone() + "', '"
+	        + unVisiteur.getDateEntree() + "', "
+	        + unVisiteur.getPrime() + ", '"
+	        + unVisiteur.getCodeUnite() + "')";
+	
+	    int resultat = ConnexionMySql.execReqMaj(requete);
+	
+	    ConnexionMySql.fermerConnexionBd();
+	
+	    return resultat;
+	}
+
 }
