@@ -27,7 +27,7 @@ public class JIFVisiteur extends JInternalFrame {
     protected JLabel JLdateEntree;
     protected JLabel JLprime;
     protected JLabel JLcodeUnite;
-    protected JLabel JlnomUnite;
+    protected JLabel JLnomUnite;
 
     protected JTextField JTmatricule;
     protected JTextField JTnom;
@@ -55,7 +55,7 @@ public class JIFVisiteur extends JInternalFrame {
         JLdateEntree = new JLabel("Date d'entrée");
         JLprime = new JLabel("Prime");
         JLcodeUnite = new JLabel("Code unité");
-        JlnomUnite = new JLabel("Nom unité");
+        JLnomUnite = new JLabel("Nom unité");
 
         JTmatricule = new JTextField(20);
         JTnom = new JTextField(20);
@@ -91,7 +91,7 @@ public class JIFVisiteur extends JInternalFrame {
         pTexte.add(JLcodeUnite);
         pTexte.add(JTcodeUnite);
 
-        pTexte.add(JlnomUnite);
+        pTexte.add(JLnomUnite);
         pTexte.add(JTnomUnite);
 
         p.add(pTexte);

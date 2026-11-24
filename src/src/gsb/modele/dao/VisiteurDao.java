@@ -124,17 +124,18 @@ public class VisiteurDao {
 	public static int ajouterVisiteur(Visiteur unVisiteur) {
 	
 	    String requete = "INSERT INTO VISITEUR VALUES ('"
-	        + unVisiteur.getMatricule() + "', '"
-	        + unVisiteur.getNom() + "', '"
-	        + unVisiteur.getPrenom() + "', '"
-	        + unVisiteur.getLogin() + "', '"
-	        + unVisiteur.getMdp() + "', '"
-	        + unVisiteur.getAdresse() + "', '"
-	        + unVisiteur.getLaLocalite().getCodePostal() + "', '"
-	        + unVisiteur.getTelephone() + "', '"
-	        + unVisiteur.getDateEntree() + "', "
-	        + unVisiteur.getPrime() + ", '"
-	        + unVisiteur.getCodeUnite() + "')";
+	    	    + unVisiteur.getMatricule() + "', '"
+	            + unVisiteur.getNom() + "', '"
+	            + unVisiteur.getPrenom() + "', '"
+	            + unVisiteur.getLogin() + "', '"
+	            + unVisiteur.getMdp() + "', '"
+	            + unVisiteur.getAdresse() + "', '"
+	            + unVisiteur.getLaLocalite().getCodePostal() + "', '"
+	            + unVisiteur.getTelephone() + "', '"
+	            + unVisiteur.getDateEntree() + "', "
+	            + unVisiteur.getPrime() + ", '"
+	            + unVisiteur.getCodeUnite() + "', '"
+	            + unVisiteur.getNomUnite() + "')";
 	
 	    int resultat = ConnexionMySql.execReqMaj(requete);
 	
@@ -144,3 +145,6 @@ public class VisiteurDao {
 	}
 
 }
+
+
+

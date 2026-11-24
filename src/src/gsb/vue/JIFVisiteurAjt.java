@@ -6,7 +6,6 @@ import src.gsb.modele.Localite;
 import src.gsb.modele.dao.VisiteurDao;
 import src.gsb.modele.dao.LocaliteDao;
 
-import java.awt.BorderLayout;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -17,7 +16,6 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.JPasswordField;
-import javax.swing.JScrollPane;
 import javax.swing.event.InternalFrameAdapter;
 import javax.swing.event.InternalFrameEvent;
 
@@ -30,12 +28,10 @@ public class JIFVisiteurAjt extends JIFVisiteur implements ActionListener {
     protected JLabel JLlogin;
     protected JLabel JLmdp;
     protected JLabel JLcp;
-    protected JLabel JLville;
 
     protected JTextField JTlogin;
     protected JPasswordField JTmdp;
     protected JTextField JTcp;
-    protected JTextField JTville;
 
     public JIFVisiteurAjt() {
 
@@ -48,25 +44,48 @@ public class JIFVisiteurAjt extends JIFVisiteur implements ActionListener {
         JLlogin = new JLabel("Login");
         JLmdp = new JLabel("Mot de passe");
         JLcp = new JLabel("Code postal");
-        JLville = new JLabel("Ville");
 
         JTlogin = new JTextField(20);
         JTmdp = new JPasswordField(20);
         JTcp = new JTextField(20);
-        JTville = new JTextField(20);
 
-        // Ajout des champs dans le formulaire
+        // Ordre identique à la table VISITEUR
+
+        pTexte.add(JLmatricule);
+        pTexte.add(JTmatricule);
+
+        pTexte.add(Jlnom);
+        pTexte.add(JTnom);
+
+        pTexte.add(JLprenom);
+        pTexte.add(JTprenom);
+
         pTexte.add(JLlogin);
         pTexte.add(JTlogin);
 
         pTexte.add(JLmdp);
         pTexte.add(JTmdp);
 
+        pTexte.add(JLadresse);
+        pTexte.add(JTadresse);
+
         pTexte.add(JLcp);
         pTexte.add(JTcp);
 
-        pTexte.add(JLville);
-        pTexte.add(JTville);
+        pTexte.add(JLtelephone);
+        pTexte.add(JTtelephone);
+
+        pTexte.add(JLdateEntree);
+        pTexte.add(JTdateEntree);
+
+        pTexte.add(JLprime);
+        pTexte.add(JTprime);
+
+        pTexte.add(JLcodeUnite);
+        pTexte.add(JTcodeUnite);
+
+        pTexte.add(JLnomUnite);
+        pTexte.add(JTnomUnite);
 
         // Bouton Ajouter
         ajouter = new JButton("Ajouter");
@@ -95,7 +114,6 @@ public class JIFVisiteurAjt extends JIFVisiteur implements ActionListener {
         JTlogin.setText("");
         JTmdp.setText("");
         JTcp.setText("");
-        JTville.setText("");
     }
 
     @Override
@@ -113,7 +131,6 @@ public class JIFVisiteurAjt extends JIFVisiteur implements ActionListener {
                     || JTmdp.getPassword().length == 0
                     || JTadresse.getText().trim().isEmpty()
                     || JTcp.getText().trim().isEmpty()
-                    || JTville.getText().trim().isEmpty()
                     || JTtelephone.getText().trim().isEmpty()
                     || JTdateEntree.getText().trim().isEmpty()
                     || JTprime.getText().trim().isEmpty()
@@ -138,7 +155,7 @@ public class JIFVisiteurAjt extends JIFVisiteur implements ActionListener {
                     return;
                 }
 
-                // Récupération des informations
+                // Récupération des données dans l'ordre de la base
                 String matricule = JTmatricule.getText().trim();
                 String nom = JTnom.getText().trim();
                 String prenom = JTprenom.getText().trim();
@@ -220,3 +237,6 @@ public class JIFVisiteurAjt extends JIFVisiteur implements ActionListener {
         }
     }
 }
+
+
+
