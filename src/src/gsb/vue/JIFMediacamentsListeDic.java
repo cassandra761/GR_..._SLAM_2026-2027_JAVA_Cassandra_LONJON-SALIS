@@ -1,104 +1,147 @@
+
 package src.gsb.vue;
 
 import src.gsb.modele.Medicaments;
 import src.gsb.modele.dao.MedicamentsDao;
-import src.gsb.service.MedicamentsService;
 
-import java.awt.Component;
-import java.awt.Container;
-import java.awt.Dimension;
-import java.awt.GridLayout;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.Map;
-import java.util.Map.Entry;
 
 import javax.swing.JButton;
-import javax.swing.JFrame;
-import javax.swing.JInternalFrame;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
-import javax.swing.event.ListSelectionListener;
+import javax.swing.JScrollPane;
+import javax.swing.table.DefaultTableModel;
 
-public class JIFMediacamentsListeDic extends JInternalFrame implements ActionListener {
-	private static final long serialVersionUID = 1L;
+public class JIFMediacamentsListeDic extends javax.swing.JInternalFrame
+        implements ActionListener {
 
-	//private ArrayList<Medicaments> lesMedecins;
-	private HashMap<String,Medicaments> diccoMedicaments;
+    private static final long serialVersionUID = 1L;
 
+    private HashMap<String, Medicaments> diccoMedicaments;
+    private JTable table;
+    private JTextField JTdepot;
+    private JButton JBafficherFiche;
 
-	protected JPanel p;
-	protected JScrollPane scrollPane;
-	protected JPanel pSaisie;
-	protected JTextField JTdepot;
-	protected JButton JBafficherFiche;
-	protected MenuPrincipal fenetreContainer;
-	protected JTable table;
+    private MenuPrincipal fenetreContainer;
 
-	public JIFMediacamentsListeDic(MenuPrincipal uneFenetreContainer) {
+    public JIFMediacamentsListeDic(MenuPrincipal fenetreContainer) {
 
-		fenetreContainer = uneFenetreContainer;
-		// recuperation des donnees Medicaments dans la collection
-		//lesMedicamentss = MedicamentsDao.retournerCollectionDesMedicamentss();
+        this.fenetreContainer = fenetreContainer;
 
-		//int nbLignes = lesMedicamentss.size();
-		diccoMedicaments = MedicamentsDao.retournerDictionnaireDesMedicaments();
-		int nbLignes= diccoMedicaments.size();
-		
-		p = new JPanel(); // panneau principal de la fenetre
+        setTitle("Liste des médicaments");
+        setSize(600, 400);
+        setClosable(true);
+        setVisible(true);
 
-		int i=0;
-		String[][] data = new String[nbLignes][3] ;
-		//for(Medicaments unMedicaments : lesMedicamentss){
-		
-		for (Map.Entry<String,Medicaments> uneEntree : diccoMedicaments.entrySet()){
-			data[i][0] = uneEntree.getValue().getDepotlegal();
-			data[i][1] = uneEntree.getValue().getNomcommerciale();
-			data[i][2] = uneEntree.getValue().getLibfamille();
-			i++;
-			}
-		String[] columnNames = {"Code", "Nom","Famille"};
-		table = new JTable(data, columnNames);
-		table.getSelectionModel().addListSelectionListener(table);
-		
-		scrollPane = new JScrollPane(table);
-		scrollPane.setPreferredSize(new Dimension(400, 200));
-		p.add(scrollPane);
-		
-		pSaisie = new JPanel();
-		JTdepot = new JTextField(20);
-		JTdepot.setMaximumSize(JTdepot.getPreferredSize());
-		JBafficherFiche = new JButton("Afficher Fiche Medicaments");
-		JBafficherFiche.addActionListener(this); // source d'evenement
-		pSaisie.add(JTdepot);
-		pSaisie.add(JBafficherFiche);
-		p.add(pSaisie);
-		
-		// mise en forme de la fenetre
-		Container contentPane = getContentPane();
-		contentPane.add(p);
-	}
+        diccoMedicaments =
+            MedicamentsDao.retournerDictionnaireDesMedicaments();
 
-	/* (non-Javadoc)
-	 * @see java.awt.event.ActionListener#actionPerformed(java.awt.event.ActionEvent)
-	 */
-	@Override
-	public void actionPerformed(ActionEvent arg0) {
-		Object source = arg0.getSource();
-   		if (source == JBafficherFiche){
-   			if (diccoMedicaments.containsKey(JTdepot.getText())){
-   	   			Medicaments unMedicaments = diccoMedicaments.get(JTdepot.getText());
-   	   			fenetreContainer.ouvrirFenetre(new JIFMedicamentsFiche(unMedicaments));
-   			}
-   		}
-   		if(source == table){
-   			JTdepot.setText((String)table.getValueAt(table.getSelectedRow(), table.getSelectedColumn()));
-   			
-   		}
-	}
+        String[] entetes = {"Code", "Nom", "Famille"};
+
+        DefaultTableModel modele = new DefaultTableModel(entetes, 0) {
+            private static final long serialVersionUID = 1L;
+
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+
+        if (diccoMedicaments != null) {
+            for (Medicaments unMedicament : diccoMedicaments.values()) {
+
+                Object[] ligne = {
+                    unMedicament.getDepotlegal(),
+                    unMedicament.getNomcommerciale(),
+                    unMedicament.getLibfamille()
+                };
+
+                modele.addRow(ligne);
+            }
+        }
+
+        table = new JTable(modele);
+        add(new JScrollPane(table));
+
+        // Sélection simple : remplir le champ avec le code médicament
+        table.getSelectionModel().addListSelectionListener(e -> {
+
+            if (!e.getValueIsAdjusting() && table.getSelectedRow() != -1) {
+
+                int ligne = table.getSelectedRow();
+
+                JTdepot.setText(
+                    table.getValueAt(ligne, 0).toString()
+                );
+            }
+        });
+
+        // Double-clic : ouvrir JIFMedicamentsCons
+        table.addMouseListener(new MouseAdapter() {
+
+            @Override
+            public void mouseClicked(MouseEvent e) {
+
+                if (e.getClickCount() == 2
+                        && e.getButton() == MouseEvent.BUTTON1) {
+
+                    int ligne = table.rowAtPoint(e.getPoint());
+
+                    if (ligne != -1) {
+
+                        String depotLegal =
+                            table.getValueAt(ligne, 0).toString();
+
+                        Medicaments unMedicament =
+                            diccoMedicaments.get(depotLegal);
+
+                        if (unMedicament != null) {
+                            fenetreContainer.ouvrirFenetre(
+                                new JIFMedicamentsCons(unMedicament)
+                            );
+                        }
+                    }
+                }
+            }
+        });
+
+        JTdepot = new JTextField(10);
+        JBafficherFiche = new JButton("Afficher");
+
+        JBafficherFiche.addActionListener(this);
+
+        javax.swing.JPanel panneauBas = new javax.swing.JPanel();
+        panneauBas.add(JTdepot);
+        panneauBas.add(JBafficherFiche);
+
+        add(panneauBas, java.awt.BorderLayout.SOUTH);
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+
+        if (e.getSource() == JBafficherFiche) {
+
+            String depotLegal = JTdepot.getText();
+
+            Medicaments unMedicament =
+                diccoMedicaments.get(depotLegal);
+
+            if (unMedicament != null) {
+                fenetreContainer.ouvrirFenetre(
+                    new JIFMedicamentsFiche(unMedicament)
+                );
+            }
+            else {
+                javax.swing.JOptionPane.showMessageDialog(
+                    this,
+                    "Aucun médicament trouvé avec ce code."
+                );
+            }
+        }
+    }
 }

@@ -3,109 +3,145 @@ package src.gsb.vue;
 
 import src.gsb.modele.Medecin;
 import src.gsb.modele.dao.MedecinDao;
-import src.gsb.service.MedecinService;
 
-import java.awt.Component;
-import java.awt.Container;
-import java.awt.Dimension;
-import java.awt.GridLayout;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.Map;
-import java.util.Map.Entry;
 
 import javax.swing.JButton;
-import javax.swing.JFrame;
-import javax.swing.JInternalFrame;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
-import javax.swing.event.ListSelectionListener;
+import javax.swing.JScrollPane;
+import javax.swing.table.DefaultTableModel;
 
-/**
- * TODO Pour changer le modeele de ce commentaire de type genere, allez :
- * Fenetre - Preferences - Java - Style de code - Modeles de code
- */
-public class JIFMedecinListeDic extends JInternalFrame implements ActionListener {
+public class JIFMedecinListeDic extends javax.swing.JInternalFrame
+        implements ActionListener {
 
-	private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L;
 
-	//private ArrayList<Medecin> lesMedecins;
-	private HashMap<String,Medecin> diccoMedecin;
+    private HashMap<String, Medecin> diccoMedecin;
+    private JTable table;
+    private JTextField JTcodeMedecin;
+    private JButton JBafficherFiche;
 
+    private MenuPrincipal fenetreContainer;
 
-	protected JPanel p;
-	protected JScrollPane scrollPane;
-	protected JPanel pSaisie;
-	protected JTextField JTcodeMedecin;
-	protected JButton JBafficherFiche;
-	protected MenuPrincipal fenetreContainer;
-	protected JTable table;
+    public JIFMedecinListeDic(MenuPrincipal fenetreContainer) {
 
-	public JIFMedecinListeDic(MenuPrincipal uneFenetreContainer) {
+        this.fenetreContainer = fenetreContainer;
 
-		fenetreContainer = uneFenetreContainer;
-		// recuperation des donnees Medecin dans la collection
-		//lesMedecins = MedecinDao.retournerCollectionDesMedecins();
+        setTitle("Liste des médecins");
+        setSize(600, 400);
+        setClosable(true);
+        setVisible(true);
 
-		//int nbLignes = lesMedecins.size();
-		diccoMedecin = MedecinDao.retournerDictionnaireDesMedecins();
-		int nbLignes= diccoMedecin.size();
-		
-		p = new JPanel(); // panneau principal de la fenetre
+        diccoMedecin = MedecinDao.retournerDictionnaireDesMedecins();
 
-		int i=0;
-		String[][] data = new String[nbLignes][4] ;
-		//for(Medecin unMedecin : lesMedecins){
-		
-		for (Map.Entry<String,Medecin> uneEntree : diccoMedecin.entrySet()){
-			data[i][0] = uneEntree.getValue().getCodeMed();
-			data[i][1] = uneEntree.getValue().getNom();
-			data[i][2] = uneEntree.getValue().getPrenom();
-			data[i][3] = uneEntree.getValue().getLaLocalite().getVille() ;
-			i++;
-			}
-		String[] columnNames = {"Code", "Nom","Prenom","Ville"};
-		table = new JTable(data, columnNames);
-		table.getSelectionModel().addListSelectionListener(table);
-		
-		scrollPane = new JScrollPane(table);
-		scrollPane.setPreferredSize(new Dimension(400, 200));
-		p.add(scrollPane);
-		
-		pSaisie = new JPanel();
-		JTcodeMedecin = new JTextField(20);
-		JTcodeMedecin.setMaximumSize(JTcodeMedecin.getPreferredSize());
-		JBafficherFiche = new JButton("Afficher Fiche medecin");
-		JBafficherFiche.addActionListener(this); // source d'evenement
-		pSaisie.add(JTcodeMedecin);
-		pSaisie.add(JBafficherFiche);
-		p.add(pSaisie);
-		
-		// mise en forme de la fenetre
-		Container contentPane = getContentPane();
-		contentPane.add(p);
-	}
+        String[] entetes = {"Code", "Nom", "Prenom", "Ville"};
 
-	/* (non-Javadoc)
-	 * @see java.awt.event.ActionListener#actionPerformed(java.awt.event.ActionEvent)
-	 */
-	@Override
-	public void actionPerformed(ActionEvent arg0) {
-		Object source = arg0.getSource();
-   		if (source == JBafficherFiche){
-   			if (diccoMedecin.containsKey(JTcodeMedecin.getText())){
-   	   			Medecin unMedecin = diccoMedecin.get(JTcodeMedecin.getText());
-   	   			fenetreContainer.ouvrirFenetre(new JIFMedecinFiche(unMedecin));
-   			}
-   		}
-   		if(source == table){
-   			JTcodeMedecin.setText((String)table.getValueAt(table.getSelectedRow(), table.getSelectedColumn()));
-   			
-   		}
-	}
+        DefaultTableModel modele = new DefaultTableModel(entetes, 0) {
+            private static final long serialVersionUID = 1L;
+
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+
+        if (diccoMedecin != null) {
+            for (Medecin unMedecin : diccoMedecin.values()) {
+
+                String ville = "";
+
+                if (unMedecin.getLaLocalite() != null) {
+                    ville = unMedecin.getLaLocalite().getVille();
+                }
+
+                Object[] ligne = {
+                    unMedecin.getCodeMed(),
+                    unMedecin.getNom(),
+                    unMedecin.getPrenom(),
+                    ville
+                };
+
+                modele.addRow(ligne);
+            }
+        }
+
+        table = new JTable(modele);
+        add(new JScrollPane(table));
+
+        // Sélection simple : remplir le champ avec le code médecin
+        table.getSelectionModel().addListSelectionListener(e -> {
+            if (!e.getValueIsAdjusting() && table.getSelectedRow() != -1) {
+                int ligne = table.getSelectedRow();
+                JTcodeMedecin.setText(
+                    table.getValueAt(ligne, 0).toString()
+                );
+            }
+        });
+
+        // Double-clic : ouvrir JIFMedecinCons
+        table.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+
+                if (e.getClickCount() == 2
+                        && e.getButton() == MouseEvent.BUTTON1) {
+
+                    int ligne = table.rowAtPoint(e.getPoint());
+
+                    if (ligne != -1) {
+                        String codeMedecin =
+                            table.getValueAt(ligne, 0).toString();
+
+                        Medecin unMedecin =
+                            diccoMedecin.get(codeMedecin);
+
+                        if (unMedecin != null) {
+                            fenetreContainer.ouvrirFenetre(
+                                new JIFMedecinCons(unMedecin)
+                            );
+                        }
+                    }
+                }
+            }
+        });
+
+        JTcodeMedecin = new JTextField(10);
+        JBafficherFiche = new JButton("Afficher");
+
+        JBafficherFiche.addActionListener(this);
+
+        javax.swing.JPanel panneauBas = new javax.swing.JPanel();
+        panneauBas.add(JTcodeMedecin);
+        panneauBas.add(JBafficherFiche);
+
+        add(panneauBas, java.awt.BorderLayout.SOUTH);
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+
+        if (e.getSource() == JBafficherFiche) {
+
+            String codeMedecin = JTcodeMedecin.getText();
+
+            Medecin unMedecin = diccoMedecin.get(codeMedecin);
+
+            if (unMedecin != null) {
+                fenetreContainer.ouvrirFenetre(
+                    new JIFMedecinFiche(unMedecin)
+                );
+            }
+            else {
+                javax.swing.JOptionPane.showMessageDialog(
+                    this,
+                    "Aucun médecin trouvé avec ce code."
+                );
+            }
+        }
+    }
 }

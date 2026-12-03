@@ -8,7 +8,7 @@ public class MedicamentsServiceTest {
     public static void main(String[] args) {
 
         Medicaments unMedicaments =
-                MedicamentsService.rechercherMedicaments("m002");
+                MedicamentsService.rechercherMedicaments("3MYC7");
 
         System.out.println(unMedicaments.getDepotlegal());
         System.out.println(unMedicaments.getNomcommerciale());

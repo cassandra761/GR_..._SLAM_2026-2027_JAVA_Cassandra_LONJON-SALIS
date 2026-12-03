@@ -4,7 +4,6 @@ package src.gsb.tests;
 import src.gsb.modele.Medecin;
 import src.gsb.modele.dao.MedecinDao;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 
 /**

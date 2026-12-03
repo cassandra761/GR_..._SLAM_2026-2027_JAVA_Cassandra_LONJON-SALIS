@@ -1,7 +1,4 @@
-
 package src.gsb.vue;
-
-
 
 import src.gsb.modele.Medecin;
 

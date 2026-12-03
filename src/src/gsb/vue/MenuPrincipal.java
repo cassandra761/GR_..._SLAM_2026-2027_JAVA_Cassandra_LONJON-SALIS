@@ -14,134 +14,177 @@ import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
 import javax.swing.JPanel;
 
-/**
- * TODO Pour changer le modeele de ce commentaire de type genere, allez :
- * Fenetre - Preferences - Java - Style de code - Modeles de code
- */
 public class MenuPrincipal extends JFrame implements ActionListener {
 
-	/**
-	 * Commentaire pour <code>serialVersionUID</code>
-	 */
-	private static final long serialVersionUID = 2591453837113855452L;
+    private static final long serialVersionUID = 2591453837113855452L;
 
-	protected JInternalFrame myJInternalFrame;
-	protected JDesktopPane desktopPane;
-	protected JMenuBar mbar;
-	protected JMenu mMedecins;
-	protected JMenu mMedicaments;
-	protected JMenu mVisiteurs;
+    // Sous-fenêtre actuellement affichée.
+    protected JInternalFrame myJInternalFrame;
 
-	JMenu mVisites;
+    protected JDesktopPane desktopPane;
+    protected JMenuBar mbar;
+    protected JMenu mMedecins;
+    protected JMenu mMedicaments;
+    protected JMenu mVisiteurs;
 
-	/**
-	 * 
-	 */
-	public MenuPrincipal() {
+    JMenu mVisites;
 
-		myJInternalFrame = new JInternalFrame(); // pour affichage d'une seule
-													// JInternalFrame a la fois
-		desktopPane = new JDesktopPane();
-		desktopPane.setBackground(Color.gray);
-		JPanel contentPane = (JPanel) this.getContentPane();
-		contentPane.add(desktopPane, BorderLayout.CENTER);
+    public MenuPrincipal() {
 
-		setTitle("GSB");
-		setSize(500, 400);
+        // Création du bureau qui contiendra les sous-fenêtres.
+        myJInternalFrame = null;
 
-		// Ajout d'une barre de menus a la fenetre
-		mbar = new JMenuBar();
-		mMedecins = new JMenu("Medecins");
-		JMenuItem mC1 = new JMenuItem("Consultation Medecin");
-		mC1.addActionListener(this); // installation d'un ecouteur d'action
-		mMedecins.add(mC1);
-		JMenuItem mC2 = new JMenuItem("Liste Medecins");
-		mC2.addActionListener(this);
-		mMedecins.add(mC2);
+        desktopPane = new JDesktopPane();
+        desktopPane.setBackground(Color.gray);
 
-		mMedicaments = new JMenu("Medicaments");
-		JMenuItem mE1 = new JMenuItem("Consultation Medicament");
-		mE1.addActionListener(this); // installation d'un ecouteur d'action
-		mMedicaments.add(mE1);
-		JMenuItem mE2 = new JMenuItem("Ajout Medicaments");
-		mE2.addActionListener(this);
-		mMedicaments.add(mE2);
-		JMenuItem mE3 = new JMenuItem("Medicaments famille");
-		mE3.addActionListener(this);
-		mMedicaments.add(mE3);
-		
-		mVisiteurs = new JMenu("Visiteur");
-		JMenuItem mV1 = new JMenuItem("Consultation Visiteur");
-		mV1.addActionListener(this); // installation d'un ecouteur d'action
-		mVisiteurs.add(mV1);
-		JMenuItem mV2 = new JMenuItem("Ajout Visiteur");
-		mV2.addActionListener(this);
-		mVisiteurs.add(mV2);
+        JPanel contentPane = (JPanel) this.getContentPane();
+        contentPane.add(desktopPane, BorderLayout.CENTER);
 
-		mVisites = new JMenu("Visites");
-		JMenuItem mA1 = new JMenuItem("Consultation Visite");
-		mA1.addActionListener(this); // installation d'un ecouteur d'action
-		mVisites.add(mA1);
-		JMenuItem mA2 = new JMenuItem("Ajout Visite");
-		mA2.addActionListener(this);
-		mVisites.add(mA2);
+        setTitle("GSB");
+        setSize(1000, 800);
 
-		mbar.add(mMedecins);
-		mbar.add(mMedicaments);
-		mbar.add(mVisiteurs);
-		mbar.add(mVisites);
-		setJMenuBar(mbar);
-		this.setVisible(true);
-		this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-	}
+        // Création de la barre de menus.
+        mbar = new JMenuBar();
 
-	@Override
-	public void actionPerformed(ActionEvent evt) {
-		// TODO Raccord de methode auto-genere
-		if (evt.getSource() instanceof JMenuItem) {
-			String ChoixOption = evt.getActionCommand();
+        // Menu Médecins.
+        mMedecins = new JMenu("Medecins");
 
-			if (ChoixOption.equals("Consultation Medecin")) {
-				// Creation d'une sous-fenetre
-				ouvrirFenetre(new JIFMedecinCons());
+        JMenuItem mC1 = new JMenuItem("Consultation Medecin");
+        mC1.addActionListener(this);
+        mMedecins.add(mC1);
 
-			} else if (ChoixOption.equals("Liste Medecins")) {
-				ouvrirFenetre(new JIFMedecinListeDic(this));
-				
-			}
-			else if (ChoixOption.equals("Consultation Medicament")) {
-				ouvrirFenetre(new JIFMediacamentsListeDic(this));
-			}
-			else if (ChoixOption.equals("Ajout Medicaments")) {
-				ouvrirFenetre(new JIFMedicamentsAjt());
-			}
-			else if (ChoixOption.equals("Ajout Medicaments")) {
-				ouvrirFenetre(new JIFMedicamentsAjt());
-			}
-			else if (ChoixOption.equals("Medicaments famille")) {
-				ouvrirFenetre(new JIFMedicamentsFam());
-			}
-			else if (ChoixOption.equals("Consultation Visiteur")) {
-				ouvrirFenetre(new JIFVisiteurListeDic(this));
-			}
-			else if (ChoixOption.equals("Ajout Visiteur")) {
-				ouvrirFenetre(new JIFVisiteurAjt());
-			}
+        JMenuItem mC2 = new JMenuItem("Liste Medecins");
+        mC2.addActionListener(this);
+        mMedecins.add(mC2);
 
-		}
+        // Menu Médicaments.
+        mMedicaments = new JMenu("Medicaments");
 
-	}
+        JMenuItem mE1 = new JMenuItem("Liste Medicament");
+        mE1.addActionListener(this);
+        mMedicaments.add(mE1);
 
-	public void ouvrirFenetre(JInternalFrame uneFenetre) {
-		myJInternalFrame.dispose(); // si une fenetre etait deja affichee, elle
-									// est liberee
-		myJInternalFrame = uneFenetre;
-		myJInternalFrame.setVisible(true);
-		myJInternalFrame.setResizable(true);
-		myJInternalFrame.setMaximizable(true);
-		myJInternalFrame.setClosable(true);
-		myJInternalFrame.setSize(480, 380);
-		desktopPane.add(myJInternalFrame);
-	}
+        JMenuItem mE2 = new JMenuItem("Ajout Medicaments");
+        mE2.addActionListener(this);
+        mMedicaments.add(mE2);
 
+        JMenuItem mE3 = new JMenuItem("Medicaments famille");
+        mE3.addActionListener(this);
+        mMedicaments.add(mE3);
+
+        // Menu Visiteurs.
+        mVisiteurs = new JMenu("Visiteur");
+
+        JMenuItem mV1 = new JMenuItem("Liste Visiteur");
+        mV1.addActionListener(this);
+        mVisiteurs.add(mV1);
+
+        JMenuItem mV2 = new JMenuItem("Ajout Visiteur");
+        mV2.addActionListener(this);
+        mVisiteurs.add(mV2);
+
+        // Menu Visites.
+        mVisites = new JMenu("Visites");
+
+        JMenuItem mA1 = new JMenuItem("Liste Visite");
+        mA1.addActionListener(this);
+        mVisites.add(mA1);
+
+        JMenuItem mA2 = new JMenuItem("Ajout Visite");
+        mA2.addActionListener(this);
+        mVisites.add(mA2);
+
+        // Ajout des menus à la barre.
+        mbar.add(mMedecins);
+        mbar.add(mMedicaments);
+        mbar.add(mVisiteurs);
+        mbar.add(mVisites);
+
+        setJMenuBar(mbar);
+
+        // Affichage de la fenêtre principale.
+        setVisible(true);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent evt) {
+
+        if (evt.getSource() instanceof JMenuItem) {
+
+            String choixOption = evt.getActionCommand();
+
+            if (choixOption.equals("Consultation Medecin")) {
+
+                ouvrirFenetre(new JIFMedecinCons());
+
+            } else if (choixOption.equals("Liste Medecins")) {
+
+                ouvrirFenetre(new JIFMedecinListeDic(this));
+
+            } else if (choixOption.equals("Liste Medicament")) {
+
+                ouvrirFenetre(new JIFMediacamentsListeDic(this));
+
+            } else if (choixOption.equals("Ajout Medicaments")) {
+
+                ouvrirFenetre(new JIFMedicamentsAjt());
+
+            } else if (choixOption.equals("Medicaments famille")) {
+
+                ouvrirFenetre(new JIFMedicamentsFam());
+
+            } else if (choixOption.equals("Liste Visiteur")) {
+
+                ouvrirFenetre(new JIFVisiteurListeDic(this));
+
+            } else if (choixOption.equals("Ajout Visiteur")) {
+
+                ouvrirFenetre(new JIFVisiteurAjt());
+            }
+        }
+    }
+
+    /*
+     * Cette méthode permet d'ouvrir une seule sous-fenêtre à la fois.
+     */
+    public void ouvrirFenetre(JInternalFrame uneFenetre) {
+
+        // Fermeture de l'ancienne sous-fenêtre si elle existe.
+        if (myJInternalFrame != null) {
+            myJInternalFrame.dispose();
+        }
+
+        // Mémorisation de la nouvelle sous-fenêtre.
+        myJInternalFrame = uneFenetre;
+
+        // Configuration de la fenêtre.
+        myJInternalFrame.setResizable(true);
+        myJInternalFrame.setMaximizable(true);
+        myJInternalFrame.setClosable(true);
+        myJInternalFrame.setSize(680, 580);
+
+        // Ajout au bureau AVANT l'affichage.
+        desktopPane.add(myJInternalFrame);
+
+        // Affichage de la fenêtre.
+        myJInternalFrame.setVisible(true);
+
+        // Mise au premier plan.
+        myJInternalFrame.toFront();
+
+        // Sélection de la fenêtre pour lui donner le focus.
+        try {
+
+            myJInternalFrame.setSelected(true);
+
+        } catch (java.beans.PropertyVetoException e) {
+
+            e.printStackTrace();
+        }
+
+        // Actualisation du bureau.
+        desktopPane.revalidate();
+        desktopPane.repaint();
+    }
 }

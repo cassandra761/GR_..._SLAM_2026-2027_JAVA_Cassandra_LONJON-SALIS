@@ -3,7 +3,7 @@ package src.gsb.vue;
 
 import src.gsb.modele.Visiteur;
 
-import java.awt.Container;
+import java.awt.BorderLayout;
 import java.awt.GridLayout;
 
 import javax.swing.JInternalFrame;
@@ -43,9 +43,9 @@ public class JIFVisiteur extends JInternalFrame {
 
         super("Fiche Visiteur", true, true, true, true);
 
-        p = new JPanel();
+        p = new JPanel(new BorderLayout(10, 10));
+        pTexte = new JPanel(new GridLayout(9, 2, 5, 5));
         pBoutons = new JPanel();
-        pTexte = new JPanel(new GridLayout(9, 2));
 
         JLmatricule = new JLabel("Matricule");
         Jlnom = new JLabel("Nom");
@@ -94,16 +94,19 @@ public class JIFVisiteur extends JInternalFrame {
         pTexte.add(JLnomUnite);
         pTexte.add(JTnomUnite);
 
-        p.add(pTexte);
-        p.add(pBoutons);
+        p.add(pTexte, BorderLayout.CENTER);
+        p.add(pBoutons, BorderLayout.SOUTH);
 
-        Container contentPane = getContentPane();
-        contentPane.add(p);
+        getContentPane().add(p);
 
         pack();
     }
 
     public void remplirText(Visiteur unVisiteur) {
+
+        if (unVisiteur == null) {
+            return;
+        }
 
         JTmatricule.setText(unVisiteur.getMatricule());
         JTnom.setText(unVisiteur.getNom());

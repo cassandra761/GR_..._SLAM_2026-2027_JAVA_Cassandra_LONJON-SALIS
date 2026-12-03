@@ -2,7 +2,9 @@
 package src.gsb.vue;
 
 import src.gsb.modele.Medicaments;
+import src.gsb.modele.Famille;
 import src.gsb.modele.dao.MedicamentsDao;
+import src.gsb.modele.dao.FamilleDao;
 
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
@@ -11,20 +13,20 @@ import java.awt.event.ActionListener;
 import java.util.ArrayList;
 
 import javax.swing.JButton;
+import javax.swing.JComboBox;
 import javax.swing.JInternalFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
-import javax.swing.JTextField;
 import javax.swing.table.DefaultTableModel;
 
 public class JIFMedicamentsFam extends JInternalFrame implements ActionListener {
 
     private static final long serialVersionUID = 1L;
 
-    private JTextField JTcodeFamille;
+    private JComboBox<Famille> CBfamille;
     private JButton rechercher;
     private JButton fermer;
 
@@ -40,15 +42,25 @@ public class JIFMedicamentsFam extends JInternalFrame implements ActionListener 
         // Panneau de recherche
         JPanel pRecherche = new JPanel(new FlowLayout());
 
-        pRecherche.add(new JLabel("Code famille :"));
+        pRecherche.add(new JLabel("Famille :"));
 
-        JTcodeFamille = new JTextField(15);
-        pRecherche.add(JTcodeFamille);
+        // Liste déroulante des familles
+        CBfamille = new JComboBox<Famille>();
 
+        ArrayList<Famille> listeFamilles =
+                FamilleDao.retournerListeDesFamilles();
+
+        for (Famille uneFamille : listeFamilles) {
+            CBfamille.addItem(uneFamille);
+        }
+
+        pRecherche.add(CBfamille);
+
+        // Bouton rechercher
         rechercher = new JButton("Rechercher");
-        pRecherche.add(rechercher);
-
         rechercher.addActionListener(this);
+
+        pRecherche.add(rechercher);
 
         // Création du tableau
         String[] colonnes = {
@@ -60,6 +72,7 @@ public class JIFMedicamentsFam extends JInternalFrame implements ActionListener 
         };
 
         modele = new DefaultTableModel(colonnes, 0) {
+
             private static final long serialVersionUID = 1L;
 
             @Override
@@ -96,28 +109,38 @@ public class JIFMedicamentsFam extends JInternalFrame implements ActionListener 
 
         if (evt.getSource() == rechercher) {
 
-            String codefamille = JTcodeFamille.getText().trim();
+            // Récupérer la famille sélectionnée
+            Famille familleSelectionnee =
+                    (Famille) CBfamille.getSelectedItem();
 
-            if (codefamille.isEmpty()) {
+            if (familleSelectionnee == null) {
+
                 JOptionPane.showMessageDialog(
                     this,
-                    "Veuillez saisir un code famille."
+                    "Veuillez sélectionner une famille."
                 );
+
                 return;
             }
+
+            // Récupérer le code de la famille
+            String codefamille =
+                    familleSelectionnee.getCodeFamille();
 
             // Vider le tableau avant la nouvelle recherche
             modele.setRowCount(0);
 
             // Récupérer les médicaments de la famille
             ArrayList<Medicaments> liste =
-                MedicamentsDao.retournerMedicamentsParFamille(codefamille);
+                    MedicamentsDao.retournerMedicamentsParFamille(codefamille);
 
-            if (liste.isEmpty()) {
+            if (liste == null || liste.isEmpty()) {
+
                 JOptionPane.showMessageDialog(
                     this,
                     "Aucun médicament trouvé pour cette famille."
                 );
+
             } else {
 
                 // Ajouter les médicaments dans le tableau

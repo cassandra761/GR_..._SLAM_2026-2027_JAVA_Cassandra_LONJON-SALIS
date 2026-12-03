@@ -100,9 +100,6 @@ public class JIFMedicaments extends JInternalFrame {
         // Création du bouton Fermer
         fermer = new JButton("Fermer");
 
-        // Action du bouton : fermer la fenêtre
-        fermer.addActionListener(e -> dispose());
-
         // Ajout du bouton
         pBoutons.add(fermer);
 

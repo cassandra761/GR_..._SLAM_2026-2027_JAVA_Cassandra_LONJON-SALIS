@@ -57,31 +57,32 @@ public class MedicamentsDao {
     }
 
     public static HashMap<String, Medicaments> retournerDictionnaireDesMedicaments() {
-        HashMap<String, Medicaments> dictionnaireDesMedicaments =
+
+        HashMap<String, Medicaments> diccoDesMedicaments =
             new HashMap<String, Medicaments>();
 
         ResultSet reqSelection = ConnexionMySql.execReqSelection(
-            "select * from MEDICAMENT"
+            "select MED_DEPOTLEGAL from MEDICAMENT"
         );
 
         try {
-            if (reqSelection != null) {
-                while (reqSelection.next()) {
-                    String depotlegal = reqSelection.getString(1);
+            while (reqSelection.next()) {
 
-                    Medicaments unMedicaments = new Medicaments(depotlegal,reqSelection.getString(2),reqSelection.getString(3),reqSelection.getString(4),reqSelection.getString(5),reqSelection.getFloat(6),reqSelection.getString(7),reqSelection.getString(8));
+                String depotlegal = reqSelection.getString(1);
 
-                    dictionnaireDesMedicaments.put(depotlegal, unMedicaments);
-                }
+                diccoDesMedicaments.put(
+                    depotlegal,
+                    MedicamentsDao.rechercher(depotlegal)
+                );
             }
+
         } catch (SQLException e) {
-            System.out.println("Erreur retournerDictionnaireDesMedicaments()");
+
             e.printStackTrace();
-        } finally {
-            ConnexionMySql.fermerConnexionBd();
+            System.out.println("Erreur retournerDictionnaireDesMedicaments()");
         }
 
-        return dictionnaireDesMedicaments;
+        return diccoDesMedicaments;
     }
 
     /**

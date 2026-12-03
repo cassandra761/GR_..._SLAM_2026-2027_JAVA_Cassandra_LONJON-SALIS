@@ -4,83 +4,77 @@ package src.gsb.vue;
 import src.gsb.modele.Visiteur;
 import src.gsb.modele.dao.VisiteurDao;
 
-import java.awt.BorderLayout;
-import java.awt.Container;
-import java.awt.Dimension;
-import java.awt.FlowLayout;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.HashMap;
-import java.util.Map;
 
 import javax.swing.JButton;
-import javax.swing.JInternalFrame;
-import javax.swing.JOptionPane;
-import javax.swing.JPanel;
-import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
-import javax.swing.ListSelectionModel;
+import javax.swing.JScrollPane;
+import javax.swing.table.DefaultTableModel;
 
-public class JIFVisiteurListeDic extends JInternalFrame implements ActionListener {
+public class JIFVisiteurListeDic extends javax.swing.JInternalFrame
+        implements ActionListener {
 
     private static final long serialVersionUID = 1L;
 
     private HashMap<String, Visiteur> diccoVisiteur;
+    private JTable table;
+    private JTextField JTmatricule;
+    private JButton JBafficherFiche;
 
-    protected JPanel p;
-    protected JScrollPane scrollPane;
-    protected JPanel pSaisie;
-    protected JTextField JTmatricule;
-    protected JButton JBafficherFiche;
-    protected MenuPrincipal fenetreContainer;
-    protected JTable table;
+    private MenuPrincipal fenetreContainer;
 
-    public JIFVisiteurListeDic(MenuPrincipal uneFenetreContainer) {
+    public JIFVisiteurListeDic(MenuPrincipal fenetreContainer) {
 
-        super("Liste des visiteurs", true, true, true, true);
+        this.fenetreContainer = fenetreContainer;
 
-        fenetreContainer = uneFenetreContainer;
+        setTitle("Liste des visiteurs");
+        setSize(600, 400);
+        setClosable(true);
+        setVisible(true);
 
-        // Récupération des visiteurs dans la collection
-        diccoVisiteur = VisiteurDao.retournerDictionnaireDesVisiteur();
+        diccoVisiteur =
+            VisiteurDao.retournerDictionnaireDesVisiteur();
 
-        p = new JPanel(new BorderLayout());
+        String[] entetes = {"Matricule", "Nom", "Prenom", "Ville"};
 
-        // Création du tableau
-        String[][] data = new String[diccoVisiteur.size()][4];
+        DefaultTableModel modele = new DefaultTableModel(entetes, 0) {
+            private static final long serialVersionUID = 1L;
 
-        int i = 0;
-
-        for (Map.Entry<String, Visiteur> uneEntree : diccoVisiteur.entrySet()) {
-
-            Visiteur unVisiteur = uneEntree.getValue();
-
-            data[i][0] = unVisiteur.getMatricule();
-            data[i][1] = unVisiteur.getNom();
-            data[i][2] = unVisiteur.getPrenom();
-
-            if (unVisiteur.getLaLocalite() != null) {
-                data[i][3] = unVisiteur.getLaLocalite().getVille();
-            } else {
-                data[i][3] = "";
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
             }
-
-            i++;
-        }
-
-        String[] columnNames = {
-            "Matricule",
-            "Nom",
-            "Prénom",
-            "Ville"
         };
 
-        table = new JTable(data, columnNames);
+        if (diccoVisiteur != null) {
+            for (Visiteur unVisiteur : diccoVisiteur.values()) {
 
-        table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+                String ville = "";
 
-        // Sélection d'une ligne dans le tableau
+                if (unVisiteur.getLaLocalite() != null) {
+                    ville = unVisiteur.getLaLocalite().getVille();
+                }
+
+                Object[] ligne = {
+                    unVisiteur.getMatricule(),
+                    unVisiteur.getNom(),
+                    unVisiteur.getPrenom(),
+                    ville
+                };
+
+                modele.addRow(ligne);
+            }
+        }
+
+        table = new JTable(modele);
+        add(new JScrollPane(table));
+
+        // Sélection simple : remplir le champ avec le matricule
         table.getSelectionModel().addListSelectionListener(e -> {
 
             if (!e.getValueIsAdjusting() && table.getSelectedRow() != -1) {
@@ -93,50 +87,63 @@ public class JIFVisiteurListeDic extends JInternalFrame implements ActionListene
             }
         });
 
-        scrollPane = new JScrollPane(table);
-        scrollPane.setPreferredSize(new Dimension(600, 300));
+        // Double-clic : ouvrir JIFVisiteurCons
+        table.addMouseListener(new MouseAdapter() {
 
-        p.add(scrollPane, BorderLayout.CENTER);
+            @Override
+            public void mouseClicked(MouseEvent e) {
 
-        // Panneau de saisie
-        pSaisie = new JPanel(new FlowLayout());
+                if (e.getClickCount() == 2
+                        && e.getButton() == MouseEvent.BUTTON1) {
 
-        JTmatricule = new JTextField(15);
+                    int ligne = table.rowAtPoint(e.getPoint());
 
-        JBafficherFiche = new JButton("Afficher Fiche Visiteur");
+                    if (ligne != -1) {
+
+                        String matricule =
+                            table.getValueAt(ligne, 0).toString();
+
+                        Visiteur unVisiteur =
+                            diccoVisiteur.get(matricule);
+
+                        if (unVisiteur != null) {
+                            fenetreContainer.ouvrirFenetre(
+                                new JIFVisiteurCons(unVisiteur)
+                            );
+                        }
+                    }
+                }
+            }
+        });
+
+        JTmatricule = new JTextField(10);
+        JBafficherFiche = new JButton("Afficher");
+
         JBafficherFiche.addActionListener(this);
 
-        pSaisie.add(JTmatricule);
-        pSaisie.add(JBafficherFiche);
+        javax.swing.JPanel panneauBas = new javax.swing.JPanel();
+        panneauBas.add(JTmatricule);
+        panneauBas.add(JBafficherFiche);
 
-        p.add(pSaisie, BorderLayout.SOUTH);
-
-        Container contentPane = getContentPane();
-        contentPane.add(p);
-
-        pack();
+        add(panneauBas, java.awt.BorderLayout.SOUTH);
     }
 
     @Override
-    public void actionPerformed(ActionEvent arg0) {
+    public void actionPerformed(ActionEvent e) {
 
-        Object source = arg0.getSource();
+        if (e.getSource() == JBafficherFiche) {
 
-        if (source == JBafficherFiche) {
+            String matricule = JTmatricule.getText();
 
-            String matricule = JTmatricule.getText().trim();
+            Visiteur unVisiteur = diccoVisiteur.get(matricule);
 
-            if (diccoVisiteur.containsKey(matricule)) {
-
-                Visiteur unVisiteur = diccoVisiteur.get(matricule);
-
+            if (unVisiteur != null) {
                 fenetreContainer.ouvrirFenetre(
                     new JIFVisiteurFiche(unVisiteur)
                 );
-
-            } else {
-
-                JOptionPane.showMessageDialog(
+            }
+            else {
+                javax.swing.JOptionPane.showMessageDialog(
                     this,
                     "Aucun visiteur trouvé avec ce matricule."
                 );

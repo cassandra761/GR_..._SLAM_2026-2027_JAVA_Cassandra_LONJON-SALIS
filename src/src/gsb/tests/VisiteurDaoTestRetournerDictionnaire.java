@@ -2,7 +2,7 @@ package src.gsb.tests;
 
 import src.gsb.modele.Visiteur;
 import src.gsb.modele.dao.VisiteurDao;
-import java.util.ArrayList;
+
 import java.util.HashMap;
 
 public class VisiteurDaoTestRetournerDictionnaire {
