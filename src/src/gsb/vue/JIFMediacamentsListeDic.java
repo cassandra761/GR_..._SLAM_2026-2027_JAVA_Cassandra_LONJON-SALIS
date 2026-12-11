@@ -41,7 +41,8 @@ public class JIFMediacamentsListeDic extends javax.swing.JInternalFrame
             MedicamentsDao.retournerDictionnaireDesMedicaments();
 
         String[] entetes = {"Code", "Nom", "Famille"};
-
+        
+        //obligatoire sans ça rien ne fonctionne
         DefaultTableModel modele = new DefaultTableModel(entetes, 0) {
             private static final long serialVersionUID = 1L;
 

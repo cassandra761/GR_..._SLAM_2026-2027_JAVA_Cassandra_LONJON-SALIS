@@ -86,19 +86,19 @@ public class MenuPrincipal extends JFrame implements ActionListener {
         // Menu Visites.
         mVisites = new JMenu("Visites");
 
-        JMenuItem mA1 = new JMenuItem("Liste Visite");
-        mA1.addActionListener(this);
-        mVisites.add(mA1);
-
-        JMenuItem mA2 = new JMenuItem("Ajout Visite");
-        mA2.addActionListener(this);
-        mVisites.add(mA2);
+//        JMenuItem mA1 = new JMenuItem("Liste Visite");
+//        mA1.addActionListener(this);
+//        mVisites.add(mA1);
+//
+//        JMenuItem mA2 = new JMenuItem("Ajout Visite");
+//        mA2.addActionListener(this);
+//        mVisites.add(mA2);
 
         // Ajout des menus à la barre.
         mbar.add(mMedecins);
         mbar.add(mMedicaments);
         mbar.add(mVisiteurs);
-        mbar.add(mVisites);
+//       mbar.add(mVisites);
 
         setJMenuBar(mbar);
 
